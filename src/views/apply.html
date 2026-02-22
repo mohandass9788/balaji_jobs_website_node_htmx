@@ -1,0 +1,138 @@
+<div class="apply-portal-container" style="background: #f8fafc; min-height: calc(100vh - 140px); padding: 4rem 1rem;">
+    <div class="container" style="max-width: 1250px;">
+        <% if (job.image) { %>
+            <!-- Split Layout for Jobs with Ad Poster -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Left: Job Ad Image -->
+                <div
+                    style="position: sticky; top: 100px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; background: white;">
+                    <img src="<%= job.image %>" alt="Job Details" style="width: 100%; height: auto; display: block;">
+                    <div
+                        style="padding: 1.5rem; background: white; border-top: 1px solid #f1f5f9; display: flex; align-items: center; gap: 1rem;">
+                        <img src="<%= job.logo %>" style="width: 48px; height: 48px; object-fit: contain;">
+                        <div>
+                            <div style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">
+                                <%= job.company %>
+                            </div>
+                            <div style="font-size: 0.85rem; color: #64748b;">
+                                <%= job.location %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Application Form -->
+                <div>
+                    <div
+                        style="background: white; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); padding: 3rem;">
+                        <h2
+                            style="margin-bottom: 0.5rem; font-size: 1.75rem; color: var(--primary); letter-spacing: -0.02em;">
+                            Apply for <span style="color: var(--accent);">
+                                <%= job.title %>
+                            </span></h2>
+                        <p style="color: #64748b; margin-bottom: 2.5rem; font-size: 1.05rem;">Complete the details below
+                            to submit your application.</p>
+
+                        <form action="/jobs/<%= job._id %>/apply" method="POST">
+                            <%- include('partials/apply-form-fields.html', { user, hasApplied }) %>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <% } else { %>
+                <!-- Original Layout for Jobs without Ad Poster -->
+                <div style="display: grid; grid-template-columns: 350px 1fr; gap: 2rem; align-items: start;">
+                    <!-- (Keep existing sidebar layout for backward compatibility if needed, or unify. Let's keep it for now but maybe simplify) -->
+                    <div class="profile-card-apply"
+                        style="background: white; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); padding: 2rem; position: sticky; top: 100px;">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="position: relative; display: inline-block; margin-bottom: 1rem;">
+                                <img src="<%= user.profilePhoto || '/images/default-avatar.png' %>"
+                                    alt="<%= user.name %>"
+                                    style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #f1f5f9;">
+                            </div>
+                            <h2 style="color: var(--primary); margin-bottom: 0.25rem;">
+                                <%= user.name %>
+                            </h2>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                                <%= user.email %>
+                            </p>
+                        </div>
+                        <!-- (Rest of profile card content minimized for brevity) -->
+                    </div>
+
+                    <div>
+                        <!-- Job Overview Banner -->
+                        <div
+                            style="background: var(--primary-dark); border-radius: 24px; padding: 2rem; margin-bottom: 2rem; color: white; display: flex; align-items: center; gap: 1.5rem;">
+                            <div
+                                style="background: white; border-radius: 16px; padding: 10px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
+                                <img src="<%= job.logo %>" alt="<%= job.company %>"
+                                    style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div>
+                                <h2 style="margin-bottom: 0.25rem;">Applying for: <%= job.title %>
+                                </h2>
+                                <p style="opacity: 0.8;">
+                                    <%= job.company %> • <%= job.location %>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: white; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); padding: 3.5rem;">
+                            <form action="/jobs/<%= job._id %>/apply" method="POST">
+                                <%- include('partials/apply-form-fields.html', { user, hasApplied }) %>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+
+                    <!-- Payment Details Card (Common to both) -->
+                    <div
+                        style="margin-top: 3rem; background: #ffffff; border-radius: 24px; border: 1px solid var(--border-color); padding: 3rem; display: grid; grid-template-columns: 1fr 200px; gap: 2rem; align-items: center; box-shadow: var(--shadow-sm);">
+                        <div>
+                            <h3 style="margin-bottom: 1rem; font-size: 1.25rem; color: var(--primary);">Application
+                                Processing Fee</h3>
+                            <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                                To process your application and verify documentation, a standard fee of
+                                <strong>₹500</strong> is required. Please scan the QR code to complete the payment.
+                            </p>
+                            <div style="display: flex; gap: 1.5rem;">
+                                <div
+                                    style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #475569; font-weight: 600;">
+                                    <i class="fas fa-check-circle" style="color: #22c55e;"></i> Verified Secure
+                                </div>
+                                <div
+                                    style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #475569; font-weight: 600;">
+                                    <i class="fas fa-history" style="color: var(--accent);"></i> Fast Processing
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div
+                                style="background: white; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 10px;">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=sb@upi&pn=SB%20Associates&am=500&cu=INR"
+                                    alt="Payment QR" style="width: 100%; height: auto;">
+                            </div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Scan to
+                                Pay</span>
+                        </div>
+                    </div>
+    </div>
+</div>
+
+<script>
+    if (document.querySelector('form')) {
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+                btn.innerHTML = '<span>Submitting...</span> <i class="fas fa-spinner fa-spin"></i>';
+            }
+            showToast('Processing your application...', 'success');
+        });
+    }
+</script>

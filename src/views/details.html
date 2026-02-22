@@ -1,0 +1,134 @@
+<div class="job-poster-container" style="background: #f8fafc; min-height: calc(100vh - 140px); padding: 4rem 1rem;">
+    <div class="container" style="max-width: 1250px;">
+        <!-- Back Button -->
+        <div style="margin-bottom: 2rem;">
+            <a href="/"
+                style="display: inline-flex; align-items: center; gap: 0.5rem; color: #64748b; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s;"
+                onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#64748b'">
+                <i class="fas fa-arrow-left"></i> Back to Jobs
+            </a>
+        </div>
+
+        <% const displayImage=job.image || job.logo || '/images/default-logo.png' ; const isDefault=!job.image &&
+            !job.logo; %>
+
+            <!-- Split Layout -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+                <!-- Left: Job Image / Poster -->
+                <div
+                    style="position: sticky; top: 100px; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; background: white;">
+                    <img src="<%= displayImage %>" alt="Job Details"
+                        style="width: 100%; height: auto; min-height: 400px; object-fit: contain; display: block; background: #f8fafc;">
+
+                    <% if (job.image && job.logo) { %>
+                        <!-- Small Logo Overlay/Footer only if we have both -->
+                        <div
+                            style="padding: 1.5rem; background: white; border-top: 1px solid #f1f5f9; display: flex; align-items: center; gap: 1rem;">
+                            <img src="<%= job.logo %>" style="width: 48px; height: 48px; object-fit: contain;">
+                            <div>
+                                <div style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">
+                                    <%= job.company %>
+                                </div>
+                                <div style="font-size: 0.85rem; color: #64748b;">
+                                    <%= job.location %>
+                                </div>
+                            </div>
+                        </div>
+                        <% } %>
+                </div>
+
+                <!-- Right: Job Details -->
+                <div style="padding-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;">
+                        <% if (!job.image) { %>
+                            <img src="<%= job.logo %>"
+                                style="width: 64px; height: 64px; object-fit: contain; background: white; padding: 8px; border-radius: 16px; border: 1px solid #f1f5f9;">
+                            <% } %>
+                                <div>
+                                    <span class="job-type-badge"
+                                        style="font-size: 0.75rem; letter-spacing: 0.05em; padding: 4px 12px; margin-bottom: 4px; display: inline-block;">
+                                        <%= job.type %>
+                                    </span>
+                                    <div style="font-weight: 800; color: var(--primary); font-size: 1.25rem;">
+                                        <%= job.company %>
+                                    </div>
+                                </div>
+                    </div>
+
+                    <h1
+                        style="font-size: 3rem; color: var(--primary); margin-bottom: 2rem; line-height: 1.1; letter-spacing: -0.03em;">
+                        <%= locale==='ta' && job.title_ta ? job.title_ta : job.title %>
+                    </h1>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
+                        <div
+                            style="background: white; border: 1px solid #e2e8f0; padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                            <i class="fas fa-map-marker-alt" style="color: var(--accent);"></i>
+                            <span style="font-weight: 600; color: #475569;">
+                                <%= locale==='ta' && job.location_ta ? job.location_ta : job.location %>
+                            </span>
+                        </div>
+                        <div
+                            style="background: white; border: 1px solid #e2e8f0; padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                            <i class="fas fa-wallet" style="color: #22c55e;"></i>
+                            <span style="font-weight: 600; color: #475569;">
+                                <%= job.salary %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: white; padding: 2.5rem; border-radius: 28px; border: 1px solid #e2e8f0; margin-bottom: 2.5rem;">
+                        <h3
+                            style="margin-bottom: 1.25rem; color: var(--primary); font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 0.75rem;">
+                            <span
+                                style="width: 32px; height: 32px; background: #0d948815; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;"><i
+                                    class="fas fa-briefcase"></i></span>
+                            Job Description
+                        </h3>
+                        <div
+                            style="color: var(--text-main); line-height: 1.8; font-size: 1.1rem; white-space: pre-line;">
+                            <%= locale==='ta' && job.description_ta ? job.description_ta : job.description %>
+                        </div>
+
+                        <% if (job.requirements || job.requirements_ta) { %>
+                            <hr style="margin: 2.5rem 0; border: none; border-top: 1px solid #f1f5f9;">
+                            <h3
+                                style="margin-bottom: 1.25rem; color: var(--primary); font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 0.75rem;">
+                                <span
+                                    style="width: 32px; height: 32px; background: #f59e0b15; color: #d97706; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;"><i
+                                        class="fas fa-tasks"></i></span>
+                                Requirements
+                            </h3>
+                            <div
+                                style="color: var(--text-main); line-height: 1.8; font-size: 1.1rem; white-space: pre-line;">
+                                <%= locale==='ta' && job.requirements_ta ? job.requirements_ta : job.requirements %>
+                            </div>
+                            <% } %>
+                    </div>
+
+                    <!-- CTA Section -->
+                    <div
+                        style="background: var(--primary-dark); padding: 2.5rem; border-radius: 28px; color: white; text-align: center; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem;">Ready to take the next step?</h2>
+                        <p style="opacity: 0.8; margin-bottom: 2rem;">Apply now to start your journey with <%=
+                                job.company %>.</p>
+
+                        <% if (locals.hasApplied) { %>
+                            <div class="btn-primary"
+                                style="background: #334155; cursor: default; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; padding: 1.1rem 3rem;">
+                                <i class="fas fa-check-circle"></i> Already Applied
+                            </div>
+                            <% } else { %>
+                                <a href="/jobs/<%= job._id %>/apply" class="btn-primary"
+                                    style="background: var(--accent); color: var(--primary-dark); font-size: 1.15rem; padding: 1.15rem 3.5rem; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; border-radius: 16px; font-weight: 800; transition: transform 0.2s, box-shadow 0.2s;"
+                                    onmouseover="this.style.transform='translateY(-2px)'; this.style.shadow='0 10px 20px rgba(0,0,0,0.1)'"
+                                    onmouseout="this.style.transform='translateY(0)'">
+                                    Apply Now <i class="fas fa-arrow-right"></i>
+                                </a>
+                                <% } %>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>

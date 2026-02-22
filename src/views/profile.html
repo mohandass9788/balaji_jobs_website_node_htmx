@@ -1,0 +1,148 @@
+<div class="container" style="max-width: 600px; margin-top: 4rem; margin-bottom: 4rem;">
+    <div
+        style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md);">
+
+        <div
+            style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+            <div style="position: relative; cursor: pointer;" onclick="document.getElementById('photoInput').click()"
+                title="Click to change photo">
+                <img src="<%= user.profilePhoto || '/images/default-avatar.png' %>" alt="<%= user.name %>"
+                    style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #f1f5f9; background: #e2e8f0;">
+                <div
+                    style="position: absolute; bottom: 0; right: 0; background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; border: 2px solid white;">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <form id="photoForm" action="/profile/upload-photo" method="POST" enctype="multipart/form-data"
+                    style="display: none;">
+                    <input type="file" id="photoInput" name="profilePhoto" accept="image/*"
+                        onchange="if(this.files[0].size > 102400) { alert('File too large! Max 100KB'); this.value=''; } else { document.getElementById('photoForm').submit(); }">
+                </form>
+            </div>
+            <div>
+                <h1 style="color: var(--primary); margin: 0; font-size: 1.5rem;">
+                    <%= user.name %>
+                </h1>
+                <p style="color: var(--text-muted); margin: 0.25rem 0 0 0;">Manage your profile and applications</p>
+            </div>
+        </div>
+
+        <% if (locals.success) { %>
+            <div style="background: #f0fdf4; color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <%= success %>
+            </div>
+            <% } %>
+
+                <% if (locals.error) { %>
+                    <div
+                        style="background: #fef2f2; color: #dc2626; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <form action="/profile" method="POST">
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Full
+                                    Name</label>
+                                <input type="text" name="name" value="<%= user.name %>" required
+                                    style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                            </div>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email
+                                    Address</label>
+                                <input type="email" value="<%= user.email %>" disabled
+                                    style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; background: #f8fafc; cursor: not-allowed;">
+                                <small style="color: var(--text-muted);">Email cannot be changed</small>
+                            </div>
+
+                            <div
+                                style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                                <h3 style="margin-bottom: 1rem; color: var(--primary);">Resume Management</h3>
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Persistent
+                                        Resume Link</label>
+                                    <input type="url" name="resumeLink" value="<%= user.resumeLink || '' %>"
+                                        placeholder="Paste your Google Drive or OneDrive resume link here"
+                                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                                    <small style="color: var(--text-muted); display: block; margin-top: 0.5rem;">
+                                        This link will be used by default when you apply for jobs.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div
+                                style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                                <h3 style="margin-bottom: 1rem; color: var(--primary);">Change Password</h3>
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">New
+                                        Password (Optional)</label>
+                                    <input type="password" name="password" minlength="6"
+                                        placeholder="Leave blank to keep current password"
+                                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="submit" class="btn-primary"
+                                    style="flex: 1; justify-content: center;">Update Profile</button>
+                                <a href="/logout" class="btn-ghost"
+                                    style="flex: 1; justify-content: center; text-align: center; color: #dc2626;">Logout</a>
+                            </div>
+                        </form>
+
+                        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Application History</h3>
+                            <% if (applications && applications.length> 0) { %>
+                                <div style="overflow-x: auto;">
+                                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                                        <thead>
+                                            <tr style="text-align: left; border-bottom: 2px solid #f1f5f9;">
+                                                <th style="padding: 1rem 0.5rem; color: #64748b; font-weight: 600;">Job
+                                                    Title</th>
+                                                <th style="padding: 1rem 0.5rem; color: #64748b; font-weight: 600;">Date
+                                                </th>
+                                                <th style="padding: 1rem 0.5rem; color: #64748b; font-weight: 600;">
+                                                    Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% applications.forEach(app=> { %>
+                                                <tr style="border-bottom: 1px solid #f8fafc;">
+                                                    <td
+                                                        style="padding: 1rem 0.5rem; font-weight: 600; color: var(--primary);">
+                                                        <%= app.job ? app.job.title : 'Deleted Job' %>
+                                                    </td>
+                                                    <td style="padding: 1rem 0.5rem; color: #64748b;">
+                                                        <%= new Date(app.appliedAt).toLocaleDateString() %>
+                                                    </td>
+                                                    <td style="padding: 1rem 0.5rem;">
+                                                        <% let statusColor='#64748b' ; let statusBg='#f1f5f9' ; if
+                                                            (app.status==='Shortlisted' ) { statusColor='#166534' ;
+                                                            statusBg='#f0fdf4' ; } else if (app.status==='Rejected' ) {
+                                                            statusColor='#991b1b' ; statusBg='#fef2f2' ; } else if
+                                                            (app.status==='Reviewed' ) { statusColor='#075985' ;
+                                                            statusBg='#f0f9ff' ; } %>
+                                                            <span
+                                                                style="padding: 0.25rem 0.75rem; border-radius: 99px; background: <%= statusBg %>; color: <%= statusColor %>; font-weight: 600; font-size: 0.75rem;">
+                                                                <%= app.status %>
+                                                            </span>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <% } else { %>
+                                    <div
+                                        style="text-align: center; padding: 2rem; background: #f8fafc; border-radius: 12px; color: #64748b;">
+                                        <i class="fas fa-inbox"
+                                            style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                                        <p>You haven't applied to any jobs yet.</p>
+                                        <a href="/"
+                                            style="color: var(--accent); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 0.5rem;">Browse
+                                            Jobs &rarr;</a>
+                                    </div>
+                                    <% } %>
+                        </div>
+    </div>
+</div>

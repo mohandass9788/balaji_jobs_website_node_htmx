@@ -1,0 +1,47 @@
+<div class="top-header">
+    <h1 style="font-size: 1.5rem; margin: 0;">Dashboard</h1>
+    <div class="search-admin">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search candidates or jobs...">
+    </div>
+    <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <i class="far fa-bell" style="font-size: 1.25rem; color: #64748b;"></i>
+        <a href="/admin/jobs?action=create" class="btn-post">
+            <i class="fas fa-plus"></i> Post a Job
+        </a>
+    </div>
+</div>
+
+<!-- Stats (Loaded via HTMX) -->
+<div class="stats-grid" hx-get="/admin/components/dashboard-stats" hx-trigger="load" hx-swap="outerHTML">
+    <!-- Skeleton Loaders -->
+    <div class="stat-card" style="height: 150px; background: #f1f5f9;"></div>
+    <div class="stat-card" style="height: 150px; background: #f1f5f9;"></div>
+    <div class="stat-card" style="height: 150px; background: #f1f5f9;"></div>
+</div>
+
+<!-- Table -->
+<div class="table-section">
+    <div class="table-header">
+        <h3 style="margin: 0; font-size: 1.1rem;">Recent Applications</h3>
+        <a href="/admin/candidates"
+            style="color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.9rem;">View All</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>CANDIDATE NAME</th>
+                <th>ROLE APPLIED</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody hx-get="/admin/components/recent-applications" hx-trigger="load" hx-swap="innerHTML">
+            <!-- Skeleton Rows -->
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 2rem; color: #94a3b8;">Loading data...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

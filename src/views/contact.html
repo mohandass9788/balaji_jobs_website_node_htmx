@@ -1,0 +1,177 @@
+<section class="hero-contact"
+    style="position: relative; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 6rem 2rem; text-align: center; border-radius: 0 0 60px 60px; margin-bottom: 5rem; overflow: hidden;">
+    <div
+        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.1) 0%, transparent 70%); z-index: 1;">
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <h1
+            style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; margin-bottom: 1.5rem; letter-spacing: -0.03em;">
+            Let's <span style="color: var(--accent);">Connect</span></h1>
+        <p style="font-size: 1.25rem; opacity: 0.9; max-width: 650px; margin: 0 auto; line-height: 1.6;">
+            Whether you're looking for your next career move or seeking world-class talent, we're here to facilitate
+            your journey.
+        </p>
+    </div>
+</section>
+
+<div class="container" style="margin-bottom: 8rem;">
+    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start;">
+
+        <!-- Contact Info & Socials -->
+        <div>
+            <div style="margin-bottom: 4rem;">
+                <h2
+                    style="font-size: 2.25rem; color: var(--primary); margin-bottom: 2.5rem; font-weight: 800; border-left: 6px solid var(--accent); padding-left: 1.5rem;">
+                    Direct Channels</h2>
+
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 2.5rem; align-items: flex-start;">
+                    <div
+                        style="width: 60px; height: 60px; background: #f0f7ff; color: #0284c7; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; border: 1px solid #e0f2fe;">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--primary); font-weight: 700;">
+                            Headquarters</h3>
+                        <p style="color: var(--text-main); line-height: 1.7; font-size: 1.05rem;">
+                            <%= settings.address %>
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 2.5rem; align-items: flex-start;">
+                    <div
+                        style="width: 60px; height: 60px; background: #f0fdf4; color: #16a34a; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; border: 1px solid #dcfce7;">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--primary); font-weight: 700;">
+                            Communication</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <a href="tel:<%= settings.phone.replace(/\s+/g, '') %>"
+                                style="color: var(--text-main); text-decoration: none; font-size: 1.1rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                                <%= settings.phone %> <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;">(Main
+                                        Support)</span>
+                            </a>
+                            <a href="https://wa.me/<%= settings.whatsapp.replace(/\D/g, '') %>" target="_blank"
+                                class="glass"
+                                style="display: inline-flex; align-items: center; gap: 0.75rem; color: #16a34a; font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 12px; border: 1px solid rgba(22, 163, 74, 0.2); width: fit-content; transition: all 0.2s;">
+                                <i class="fab fa-whatsapp" style="font-size: 1.25rem;"></i> WhatsApp Business
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 2.5rem; align-items: flex-start;">
+                    <div
+                        style="width: 60px; height: 60px; background: #fff7ed; color: #ea580c; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; border: 1px solid #ffedd5;">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--primary); font-weight: 700;">
+                            Email Us</h3>
+                        <a href="mailto:<%= settings.email %>"
+                            style="color: var(--primary); font-size: 1.1rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent);">
+                            <%= settings.email %>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Ecosystem -->
+            <div>
+                <h3 style="font-size: 1.35rem; color: var(--primary); font-weight: 800; margin-bottom: 1.5rem;">Follow
+                    Our Journey</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <% if(settings.facebook && settings.facebook !=='#' ) { %>
+                        <a href="<%= settings.facebook %>" target="_blank" class="glass"
+                            style="width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #1877F2; border: 1px solid rgba(24, 119, 242, 0.2); font-size: 1.25rem;"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <% } %>
+                            <% if(settings.twitter && settings.twitter !=='#' ) { %>
+                                <a href="<%= settings.twitter %>" target="_blank" class="glass"
+                                    style="width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #1DA1F2; border: 1px solid rgba(29, 161, 242, 0.2); font-size: 1.25rem;"><i
+                                        class="fab fa-twitter"></i></a>
+                                <% } %>
+                                    <% if(settings.linkedin && settings.linkedin !=='#' ) { %>
+                                        <a href="<%= settings.linkedin %>" target="_blank" class="glass"
+                                            style="width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #0A66C2; border: 1px solid rgba(10, 102, 194, 0.2); font-size: 1.25rem;"><i
+                                                class="fab fa-linkedin-in"></i></a>
+                                        <% } %>
+                                            <% if(settings.instagram && settings.instagram !=='#' ) { %>
+                                                <a href="<%= settings.instagram %>" target="_blank" class="glass"
+                                                    style="width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #E4405F; border: 1px solid rgba(228, 64, 95, 0.2); font-size: 1.25rem;"><i
+                                                        class="fab fa-instagram"></i></a>
+                                                <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Contact Form -->
+        <div class="admin-card glass"
+            style="padding: 3.5rem; border-radius: 40px; box-shadow: 0 40px 100px rgba(15, 23, 42, 0.1); border: 1px solid rgba(255,255,255,0.7); position: relative;">
+            <div style="position: absolute; top: 0; right: 0; padding: 2.5rem;">
+                <i class="fas fa-envelope-open-text" style="font-size: 3rem; color: var(--accent); opacity: 0.1;"></i>
+            </div>
+
+            <h2 style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: 850;">Send a Message
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 3rem; font-size: 1rem;">We typically respond within 12
+                business hours.</p>
+
+            <form action="#" method="POST" hx-post="/contact/submit" hx-swap="outerHTML">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label
+                            style="display: block; margin-bottom: 0.65rem; font-weight: 700; color: #475569; font-size: 0.9rem;">Your
+                            Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required
+                            style="width: 100%; padding: 1rem 1.25rem; border-radius: 16px; border: 2px solid #f1f5f9; background: #f8fafc; font-size: 1rem; transition: all 0.3s; outline: none;"
+                            onfocus="this.style.borderColor='var(--accent)'; this.style.background='white';">
+                    </div>
+                    <div class="form-group">
+                        <label
+                            style="display: block; margin-bottom: 0.65rem; font-weight: 700; color: #475569; font-size: 0.9rem;">Email
+                            Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required
+                            style="width: 100%; padding: 1rem 1.25rem; border-radius: 16px; border: 2px solid #f1f5f9; background: #f8fafc; font-size: 1rem; transition: all 0.3s; outline: none;"
+                            onfocus="this.style.borderColor='var(--accent)'; this.style.background='white';">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.65rem; font-weight: 700; color: #475569; font-size: 0.9rem;">What's
+                        this about?</label>
+                    <div style="position: relative;">
+                        <select name="subject" required
+                            style="width: 100%; padding: 1rem 1.25rem; border-radius: 16px; border: 2px solid #f1f5f9; background: #f8fafc; font-size: 1rem; appearance: none; cursor: pointer; outline: none;"
+                            onfocus="this.style.borderColor='var(--accent)'; this.style.background='white';">
+                            <option value="">Choose an option...</option>
+                            <option>Career Opportunities</option>
+                            <option>Talent Acquisition</option>
+                            <option>Strategic Partnership</option>
+                            <option>General Support</option>
+                        </select>
+                        <i class="fas fa-chevron-down"
+                            style="position: absolute; right: 1.25rem; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none;"></i>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.65rem; font-weight: 700; color: #475569; font-size: 0.9rem;">Your
+                        Message</label>
+                    <textarea name="message" rows="5" placeholder="Tell us how we can help..." required
+                        style="width: 100%; padding: 1rem 1.25rem; border-radius: 16px; border: 2px solid #f1f5f9; background: #f8fafc; font-size: 1rem; font-family: inherit; resize: none; transition: all 0.3s; outline: none;"
+                        onfocus="this.style.borderColor='var(--accent)'; this.style.background='white';"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary"
+                    style="width: 100%; padding: 1.25rem; border-radius: 20px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 1rem; box-shadow: 0 10px 30px rgba(45, 212, 191, 0.25);">
+                    Deliver Message <i class="fas fa-arrow-right" style="font-size: 0.9rem;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

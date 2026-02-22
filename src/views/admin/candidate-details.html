@@ -1,0 +1,84 @@
+<div class="top-header">
+    <div>
+        <a href="/admin/candidates" class="back-btn" style="margin-bottom: 0.5rem; display: inline-flex;">
+            <i class="fas fa-arrow-left"></i> Back to Candidates
+        </a>
+        <h1 style="font-size: 1.5rem; margin: 0;">Candidate Profile</h1>
+    </div>
+</div>
+
+<!-- Profile Card -->
+<div class="profile-card" style="margin-bottom: 2rem;">
+    <div style="display: flex; gap: 1.5rem; align-items: start;">
+        <div
+            style="width: 80px; height: 80px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: #64748b;">
+            <%= candidate.name.charAt(0).toUpperCase() %>
+        </div>
+        <div style="flex: 1;">
+            <h2 style="margin: 0 0 0.5rem 0; font-size: 1.25rem;">
+                <%= candidate.name %>
+            </h2>
+            <div style="display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 2rem; color: #64748b;">
+                <div><i class="far fa-envelope" style="width: 20px;"></i>
+                    <%= candidate.email %>
+                </div>
+                <!-- <div><i class="fas fa-phone" style="width: 20px;"></i> <%= candidate.phone %></div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin-bottom: 1rem;">Application History</h3>
+
+<div class="table-section">
+    <table>
+        <thead>
+            <tr>
+                <th>Applied Role</th>
+                <th>Applied Date</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% applications.forEach(app=> { %>
+                <tr>
+                    <td style="font-weight: 500;">
+                        <%= app.job ? app.job.title : 'Deleted Job' %>
+                    </td>
+                    <td style="color: #64748b;">
+                        <%= app.appliedAt.toDateString() %>
+                    </td>
+                    <td>
+                        <% let statusClass='status-pending' ; if (app.status==='Reviewed' )
+                            statusClass='status-reviewed' ; if (app.status==='Shortlisted' )
+                            statusClass='status-shortlisted' ; if (app.status==='Rejected' )
+                            statusClass='status-rejected' ; %>
+                            <span class="status-pill <%= statusClass %>">
+                                <%= app.status %>
+                            </span>
+                    </td>
+                    <td>
+                        <form action="/admin/applications/status" method="POST" style="margin: 0;">
+                            <input type="hidden" name="applicationId" value="<%= app._id %>">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select name="status"
+                                    style="padding: 0.4rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem;">
+                                    <option value="Pending" <%=app.status==='Pending' ? 'selected' : '' %>
+                                        >Pending</option>
+                                    <option value="Reviewed" <%=app.status==='Reviewed' ? 'selected' : '' %>
+                                        >Reviewed</option>
+                                    <option value="Shortlisted" <%=app.status==='Shortlisted' ? 'selected' : '' %>
+                                        >Shortlisted</option>
+                                    <option value="Rejected" <%=app.status==='Rejected' ? 'selected' : '' %>
+                                        >Rejected</option>
+                                </select>
+                                <button type="submit" class="btn-sm btn-blue">Update</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,576 @@
+<!-- LIST VIEW -->
+<div id="jobsListView">
+    <div class="top-header">
+        <h1 style="font-size: 1.5rem; margin: 0;">
+            <%= t('admin_jobs.page_title') %>
+        </h1>
+        <button type="button" onclick="showForm('create')" class="btn-post">
+            <i class="fas fa-plus"></i>
+            <%= t('admin_jobs.post_button') %>
+        </button>
+    </div>
+
+    <% if (locals.success) { %>
+        <div id="statusMessage"
+            style="background: #f0fdf4; color: #166534; padding: 1.25rem; border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; border: 1px solid #bbf7d0; animation: fadeInDown 0.4s ease-out;">
+            <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+            <span style="font-weight: 600;">
+                <%= success %>
+            </span>
+        </div>
+        <script>setTimeout(() => { document.getElementById('statusMessage').style.display = 'none'; }, 4000);</script>
+        <% } %>
+
+            <% if (locals.error) { %>
+                <div id="errorMessage"
+                    style="background: #fef2f2; color: #dc2626; padding: 1.25rem; border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; border: 1px solid #fecaca; animation: fadeInDown 0.4s ease-out;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+                    <span style="font-weight: 600;">
+                        <%= error %>
+                    </span>
+                </div>
+                <script>setTimeout(() => { document.getElementById('errorMessage').style.display = 'none'; }, 6000);</script>
+                <% } %>
+
+                    <% if (jobs.length===0) { %>
+                        <div style="text-align: center; color: #64748b; margin-top: 3rem;">
+                            <i class="fas fa-briefcase" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                            <p>
+                                <%= t('admin_jobs.no_jobs') %>
+                            </p>
+                        </div>
+                        <% } %>
+
+                            <div class="jobs-grid">
+                                <% jobs.forEach(job=> { %>
+                                    <div class="job-card">
+                                        <div class="job-card-content">
+                                            <img src="<%= job.logo %>" alt="<%= job.company %>" class="job-card-logo">
+                                            <div class="job-info">
+                                                <h3>
+                                                    <%= locale==='ta' && job.title_ta ? job.title_ta : job.title %>
+                                                </h3>
+                                                <div class="job-meta">
+                                                    <div class="job-company">
+                                                        <i class="far fa-building"></i>
+                                                        <%= locale==='ta' && job.company_ta ? job.company_ta :
+                                                            job.company %>
+                                                    </div>
+                                                    <div class="job-location">
+                                                        <i class="fas fa-map-marker-alt"></i>
+                                                        <%= locale==='ta' && job.location_ta ? job.location_ta :
+                                                            job.location %>
+                                                    </div>
+                                                </div>
+                                                <div style="margin-top: 10px;">
+                                                    <span class="job-badge">
+                                                        <%= job.type %>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="actions">
+                                            <button class="btn-edit" onclick="showForm('edit', '<%= job._id %>')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <a href="/admin/jobs/delete/<%= job._id %>" class="btn-delete"
+                                                onclick="return confirm('Are you sure you want to delete this job posting? This action cannot be undone.')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Embed Job Data -->
+                                        <script id="data-<%= job._id %>" type="application/json">
+                                        <%- JSON.stringify(job) %>
+                                    </script>
+                                    </div>
+                                    <% }) %>
+                            </div>
+</div>
+
+<!-- FORM VIEW -->
+<div id="jobFormView">
+    <button type="button" class="back-btn" onclick="showList()">
+        <i class="fas fa-arrow-left"></i>
+        <%= t('job_form.back') %>
+    </button>
+
+    <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+        <h2 id="formTitle" style="color: var(--primary); margin: 0;">
+            <%= t('job_form.title_create') %>
+        </h2>
+        <button type="button" onclick="toggleAISidebar()" class="btn-primary"
+            style="background: linear-gradient(135deg, #0d9488, #0f766e); border: none; font-size: 0.85rem; padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);">
+            <i class="fas fa-magic"></i> AI Side-Assist
+        </button>
+    </div>
+
+    <!-- AI Sidebar (Drawer) -->
+    <div id="ai-sidebar"
+        style="position: fixed; top: 0; right: -450px; width: 420px; height: 100vh; background: #ffffff; border-left: 1px solid #e2e8f0; z-index: 1000; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 2rem; display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.1rem; color: var(--primary); font-weight: 800; margin: 0;">AI Side-Assist</h2>
+            <button onclick="toggleAISidebar()"
+                style="background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 1.1rem;"><i
+                    class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Step 1: Upload -->
+        <div id="sidebar-upload-stage">
+            <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 1.5rem;">Upload a job ad image to extract text
+                for bulk copy-pasting.</p>
+            <div id="sidebar-drop-zone"
+                style="border: 2px dashed #e2e8f0; border-radius: 16px; padding: 2.5rem 1rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #f8fafc;">
+                <input type="file" id="sidebar-file-input" accept="image/*" style="display: none;">
+                <i class="fas fa-cloud-upload-alt"
+                    style="font-size: 1.8rem; color: #94a3b8; margin-bottom: 0.5rem;"></i>
+                <div style="font-weight: 600; font-size: 0.8rem; color: #475569;">Click to upload image</div>
+            </div>
+        </div>
+
+        <!-- Step 2: Loading -->
+        <div id="sidebar-loading-stage" style="display: none; text-align: center; padding: 3rem 0;">
+            <div class="loader-spinner"
+                style="width: 32px; height: 32px; border: 3px solid #f3f3f3; border-top: 3px solid #0d9488; border-radius: 50%; animation: sidebar-spin 1s linear infinite; margin: 0 auto 1rem;">
+            </div>
+            <p style="font-weight: 600; color: var(--primary); font-size: 0.9rem;">AI is reading image...</p>
+        </div>
+
+        <!-- Step 3: Text Editor Result -->
+        <div id="sidebar-result-stage" style="display: none; flex: 1; overflow: hidden; flex-direction: column;">
+            <div
+                style="background: #f0fdfa; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.8rem; color: #0f766e; line-height: 1.4;">
+                <i class="fas fa-info-circle"></i> <strong>Bulk Assist:</strong> Copy text snippets from the editor
+                below and paste them into the job form.
+            </div>
+
+            <label
+                style="font-size: 0.75rem; font-weight: 800; color: #64748b; margin-bottom: 0.5rem; text-transform: uppercase;">Extracted
+                Text Editor</label>
+            <textarea id="ai-text-editor"
+                style="flex: 1; width: 100%; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; font-family: 'Inter', sans-serif; font-size: 0.9rem; line-height: 1.6; color: #334155; resize: none; background: #fcfdfe;"></textarea>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+                <button onclick="copyAllText()" class="btn-ghost"
+                    style="flex: 1; font-size: 0.8rem; padding: 0.6rem; border: 1px solid #e2e8f0;">Copy All</button>
+                <button onclick="resetSidebar()" class="btn-ghost"
+                    style="flex: 1; font-size: 0.8rem; padding: 0.6rem; border: 1px solid #e2e8f0; color: #ef4444;">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes sidebar-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #sidebar-drop-zone:hover {
+            border-color: #0d9488;
+            background: #f0fdfa;
+        }
+
+        #ai-text-editor:focus {
+            outline: none;
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+    </style>
+
+    <form id="jobForm" action="/admin/jobs/create" method="POST" enctype="multipart/form-data" hx-boost="false">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.title') %> (English)
+                </label>
+                <input type="text" name="title" id="title" required
+                    placeholder="<%= t('job_form.placeholders.title') %>">
+            </div>
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.title') %> (Tamil)
+                </label>
+                <input type="text" name="title_ta" id="title_ta" placeholder="எ.கா. மூத்த மென்பொருள் பொறியாளர்">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.company') %> (English)
+                </label>
+                <input type="text" name="company" id="company" required
+                    placeholder="<%= t('job_form.placeholders.company') %>">
+            </div>
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.company') %> (Tamil)
+                </label>
+                <input type="text" name="company_ta" id="company_ta" placeholder="நிறுவனத்தின் பெயர் (தமிழ்)">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.location') %> (English)
+                </label>
+                <input type="text" name="location" id="location" required
+                    placeholder="<%= t('job_form.placeholders.location') %>">
+            </div>
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.location') %> (Tamil)
+                </label>
+                <input type="text" name="location_ta" id="location_ta" placeholder="இடம் (தமிழ்)">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.start_date') %>
+                </label>
+                <input type="date" name="startDate" id="startDate">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.end_date') %>
+                </label>
+                <input type="date" name="endDate" id="endDate">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.salary') %>
+                </label>
+                <input type="text" name="salary" id="salary" placeholder="<%= t('job_form.placeholders.salary') %>">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.type') %>
+                </label>
+                <select name="type" id="type">
+                    <option value="Full-Time">
+                        <%= t('job_form.types.full_time') %>
+                    </option>
+                    <option value="Part-Time">
+                        <%= t('job_form.types.part_time') %>
+                    </option>
+                    <option value="Contract">
+                        <%= t('job_form.types.contract') %>
+                    </option>
+                    <option value="Freelance">
+                        <%= t('job_form.types.freelance') %>
+                    </option>
+                    <option value="Internship">
+                        <%= t('job_form.types.internship') %>
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.experience') %>
+                </label>
+                <select name="experience_level" id="experience_level">
+                    <option value="Entry Level">
+                        <%= t('job_form.levels.entry') %>
+                    </option>
+                    <option value="Mid Level">
+                        <%= t('job_form.levels.mid') %>
+                    </option>
+                    <option value="Senior Level">
+                        <%= t('job_form.levels.senior') %>
+                    </option>
+                    <option value="Executive">
+                        <%= t('job_form.levels.executive') %>
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.benefits') %>
+                </label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="visa_sponsorship" id="visa_sponsorship" value="true">
+                        <%= t('job_form.options.visa') %>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="accommodation" id="accommodation" value="true">
+                        <%= t('job_form.options.accommodation') %>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="relocation_allowance" id="relocation_allowance" value="true">
+                        <%= t('job_form.options.relocation') %>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.description') %> (English)
+                </label>
+                <textarea name="description" id="description" rows="6" required
+                    placeholder="<%= t('job_form.placeholders.description') %>"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.description') %> (Tamil)
+                </label>
+                <textarea name="description_ta" id="description_ta" rows="6"
+                    placeholder="வேலை விளக்கம் (தமிழ்)"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.requirements') %> (English)
+                </label>
+                <textarea name="requirements" id="requirements" rows="4"
+                    placeholder="<%= t('job_form.placeholders.requirements') %>"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>
+                    <%= t('job_form.labels.requirements') %> (Tamil)
+                </label>
+                <textarea name="requirements_ta" id="requirements_ta" rows="4" placeholder="தேவைகள் (தமிழ்)"></textarea>
+            </div>
+
+            <!-- Logo Section -->
+            <div class="form-group">
+                <label>
+                    <%= t('job_form.labels.logo') %>
+                </label>
+                <div id="currentLogoContainer"
+                    style="display: none; margin-bottom: 1rem; padding: 10px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; width: fit-content;">
+                    <img id="currentLogoParams" src="" style="height: 50px; object-fit: contain; display: block;">
+                    <span style="font-size: 0.7rem; color: #64748b; margin-top: 4px; display: block;">Current
+                        Logo</span>
+                </div>
+                <input type="file" name="logo" id="logo" accept="image/*">
+            </div>
+
+            <!-- Ad Image Section -->
+            <div class="form-group">
+                <label>Job Ad Image (Full Poster)</label>
+                <div id="currentAdImageContainer"
+                    style="display: none; margin-bottom: 1rem; padding: 10px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; width: fit-content;">
+                    <img id="currentAdImageParams" src="" style="height: 100px; object-fit: contain; display: block;">
+                    <span style="font-size: 0.7rem; color: #64748b; margin-top: 4px; display: block;">Current Ad
+                        Image</span>
+                </div>
+                <input type="file" name="image" id="adImage" accept="image/*">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <%= t('job_form.publish') %>
+        </button>
+    </form>
+</div>
+
+<script>
+    // Expose logic to global scope
+    const translations = {
+        title_create: "<%= t('job_form.title_create') %>",
+        title_edit: "<%= t('job_form.title_edit') %>",
+        publish: "<%= t('job_form.publish') %>",
+        update: "<%= t('job_form.update') %>"
+    };
+
+    window.showList = function () {
+        document.getElementById('jobsListView').style.display = 'block';
+        document.getElementById('jobFormView').style.display = 'none';
+
+        // Clear URL params
+        const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+        window.history.pushState({ path: newUrl }, '', newUrl);
+    };
+
+    window.showForm = function (mode, jobId) {
+        const listView = document.getElementById('jobsListView');
+        const formView = document.getElementById('jobFormView');
+        const form = document.getElementById('jobForm');
+        const formTitle = document.getElementById('formTitle');
+        const submitBtn = document.getElementById('submitBtn');
+        const currentLogoContainer = document.getElementById('currentLogoContainer');
+        const currentLogoParams = document.getElementById('currentLogoParams');
+        const currentAdImageContainer = document.getElementById('currentAdImageContainer');
+        const currentAdImageParams = document.getElementById('currentAdImageParams');
+        const logoInput = document.getElementById('logo');
+        const adImageInput = document.getElementById('adImage');
+
+        // Toggle visibility
+        listView.style.display = 'none';
+        formView.style.display = 'block';
+
+        if (mode === 'create') {
+            // Update URL to include ?action=create
+            const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?action=create';
+            window.history.pushState({ path: newUrl }, '', newUrl);
+
+            form.reset();
+            form.action = "/admin/jobs/create";
+            formTitle.innerText = translations.title_create;
+            submitBtn.innerText = translations.publish;
+            currentLogoContainer.style.display = 'none';
+            currentAdImageContainer.style.display = 'none';
+            logoInput.required = false; // Optional for create
+
+            // Uncheck checkboxes
+            ["visa_sponsorship", "accommodation", "relocation_allowance"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+
+        } else if (mode === 'edit' && jobId) {
+            try {
+                const dataEl = document.getElementById('data-' + jobId);
+                if (!dataEl) throw new Error("Job data not found");
+                const job = JSON.parse(dataEl.textContent);
+
+                form.action = "/admin/jobs/update/" + job._id;
+                formTitle.innerText = translations.title_edit;
+                submitBtn.innerText = translations.update;
+                logoInput.required = false; // Not required for update
+
+                // Populate fields
+                const setVal = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = val;
+                };
+
+                setVal("title", job.title);
+                setVal("title_ta", job.title_ta || "");
+                setVal("company", job.company);
+                setVal("company_ta", job.company_ta || "");
+                setVal("location", job.location);
+                setVal("location_ta", job.location_ta || "");
+                setVal("salary", job.salary || "");
+                setVal("type", job.type);
+
+                // Format dates for input type="date" (YYYY-MM-DD)
+                if (job.startDate) {
+                    setVal("startDate", new Date(job.startDate).toISOString().split('T')[0]);
+                }
+                if (job.endDate) {
+                    setVal("endDate", new Date(job.endDate).toISOString().split('T')[0]);
+                }
+
+                setVal("experience_level", job.experience_level || "Mid Level");
+                setVal("description", job.description);
+                setVal("description_ta", job.description_ta || "");
+                setVal("requirements", job.requirements || "");
+                setVal("requirements_ta", job.requirements_ta || "");
+
+                // Handle Logo Display
+                if (job.logo) {
+                    currentLogoParams.src = job.logo;
+                    currentLogoContainer.style.display = 'block';
+                } else {
+                    currentLogoContainer.style.display = 'none';
+                }
+
+                // Handle Ad Image Display
+                if (job.image) {
+                    currentAdImageParams.src = job.image;
+                    currentAdImageContainer.style.display = 'block';
+                } else {
+                    currentAdImageContainer.style.display = 'none';
+                }
+
+
+                // Checkboxes
+                const setCheck = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.checked = val;
+                };
+
+                setCheck("visa_sponsorship", job.visa_sponsorship);
+                setCheck("accommodation", job.accommodation);
+                setCheck("relocation_allowance", job.relocation_allowance);
+            } catch (e) {
+                console.error("Error loading job data:", e);
+                showList();
+            }
+        }
+    };
+
+    // AI SIDEBAR LOGIC
+    window.toggleAISidebar = function () {
+        const sidebar = document.getElementById('ai-sidebar');
+        if (sidebar.style.right === '0px') {
+            sidebar.style.right = '-450px';
+        } else {
+            sidebar.style.right = '0px';
+        }
+    }
+
+    const sidebarDropZone = document.getElementById('sidebar-drop-zone');
+    const sidebarFileInput = document.getElementById('sidebar-file-input');
+    const aiTextEditor = document.getElementById('ai-text-editor');
+
+    if (sidebarDropZone) {
+        sidebarDropZone.onclick = () => sidebarFileInput.click();
+
+        sidebarFileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            document.getElementById('sidebar-upload-stage').style.display = 'none';
+            document.getElementById('sidebar-loading-stage').style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('jobAdImage', file);
+
+            try {
+                const response = await fetch('/admin/ai/extract-words', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.words) {
+                    aiTextEditor.value = data.words.join(' ');
+                    document.getElementById('sidebar-loading-stage').style.display = 'none';
+                    document.getElementById('sidebar-result-stage').style.display = 'flex';
+                } else {
+                    alert(data.error || 'Error extracting words');
+                    resetSidebar();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error connecting to server');
+                resetSidebar();
+            }
+        };
+    }
+
+    window.copyAllText = function () {
+        if (!aiTextEditor) return;
+        aiTextEditor.select();
+        document.execCommand('copy');
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = originalText, 2000);
+    }
+
+    window.resetSidebar = function () {
+        document.getElementById('sidebar-result-stage').style.display = 'none';
+        document.getElementById('sidebar-loading-stage').style.display = 'none';
+        document.getElementById('sidebar-upload-stage').style.display = 'block';
+        if (sidebarFileInput) sidebarFileInput.value = '';
+        if (aiTextEditor) aiTextEditor.value = '';
+    }
+
+    // Check for URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('action') === 'create') {
+        showForm('create');
+    }
+</script>

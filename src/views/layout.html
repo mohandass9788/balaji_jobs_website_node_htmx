@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobBoard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+
+<body hx-boost="true">
+    <%- include('partials/header.html') %>
+
+        <main>
+            <%- body %>
+        </main>
+
+        <div id="toast-container" class="toast-container"></div>
+
+        <script>
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.animation = 'fadeOut 0.5s ease-out forwards';
+                    setTimeout(() => toast.remove(), 500);
+                }, 5000);
+            }
+
+            // Global check for success/error query params
+            window.addEventListener('load', () => {
+                const params = new URLSearchParams(window.location.search);
+                if (params.has('success')) showToast(params.get('success'), 'success');
+                if (params.has('error')) showToast(params.get('error'), 'error');
+            });
+        </script>
+
+        <%- include('partials/footer.html') %>
+</body>
+
+</html>

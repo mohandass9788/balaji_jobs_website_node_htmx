@@ -1,0 +1,244 @@
+<div class="admin-page-header" style="margin-bottom: 2.5rem;">
+    <h1 style="font-size: 2rem; color: var(--primary); font-weight: 800; margin-bottom: 0.5rem;">AI Assisted Job Posting
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1rem;">Upload a job advertisement image, and our AI will extract the
+        details for you.</p>
+</div>
+
+<div class="admin-card glass"
+    style="max-width: 800px; margin: 0 auto; padding: 4rem 3rem; text-align: center; border-radius: 32px;">
+    <% if (locals.previewMode) { %>
+        <div id="preview-stage">
+            <div
+                style="width: 80px; height: 80px; background: #f0fdf4; color: #166534; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem;">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h2 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;">Review AI Suggestions</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Please verify and edit the extracted details
+                before posting.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: left;">
+                <!-- Left Column: Raw Extracted Text -->
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0;">
+                    <h3
+                        style="font-size: 0.9rem; font-weight: 800; color: #64748b; margin-bottom: 1rem; text-transform: uppercase;">
+                        <i class="fas fa-terminal"></i> Raw Extracted Text
+                    </h3>
+                    <div
+                        style="white-space: pre-wrap; font-family: monospace; font-size: 0.85rem; color: #334155; max-height: 500px; overflow-y: auto; padding: 1rem; background: white; border-radius: 8px; border: 1px solid #cbd5e1;">
+                        <%= aiSuggestion.rawText %>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editable Fields -->
+                <div>
+                    <h3
+                        style="font-size: 0.9rem; font-weight: 800; color: #64748b; margin-bottom: 1rem; text-transform: uppercase;">
+                        <i class="fas fa-edit"></i> Map to Job Fields
+                    </h3>
+                    <form action="/admin/ai-post-job/confirm" method="POST" style="display: grid; gap: 1rem;">
+                        <div>
+                            <label
+                                style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">TITLE</label>
+                            <input type="text" name="title" value="<%= aiSuggestion.title %>" required
+                                style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label
+                                    style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">COMPANY</label>
+                                <input type="text" name="company" value="<%= aiSuggestion.company %>"
+                                    style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">LOCATION</label>
+                                <input type="text" name="location" value="<%= aiSuggestion.location %>"
+                                    style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label
+                                    style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">SALARY</label>
+                                <input type="text" name="salary" value="<%= aiSuggestion.salary %>"
+                                    style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">EXPERIENCE</label>
+                                <input type="text" name="experience_level" value="<%= aiSuggestion.experience_level %>"
+                                    style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">DESCRIPTION</label>
+                            <textarea name="description" rows="4"
+                                style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;"><%= aiSuggestion.description %></textarea>
+                        </div>
+                        <div>
+                            <label
+                                style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">REQUIREMENTS</label>
+                            <textarea name="requirements" rows="4"
+                                style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;"><%= aiSuggestion.requirements %></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <a href="/admin/ai-post-job" class="btn-ghost"
+                                style="flex: 1; padding: 0.75rem; border-radius: 8px; text-align: center;">Retake</a>
+                            <button type="submit" class="btn-primary"
+                                style="flex: 2; padding: 0.75rem; border-radius: 8px; font-weight: 700;">
+                                Create Post <i class="fas fa-magic" style="margin-left: 0.5rem;"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <% } else { %>
+            <div id="upload-stage">
+                <div
+                    style="width: 100px; height: 100px; background: #f0fdfa; color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 2rem;">
+                    <i class="fas fa-magic"></i>
+                </div>
+
+                <h2 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem;">Upload Job Advertisement</h2>
+                <p style="color: var(--text-muted); margin-bottom: 3rem;">Drag and drop an image or click to browse. We
+                    support
+                    JPEG, PNG, and WebP.</p>
+
+                <form action="/admin/ai-post-job/process" method="POST" enctype="multipart/form-data" id="ai-form">
+                    <div id="drop-zone"
+                        style="border: 2px dashed #cbd5e1; border-radius: 24px; padding: 4rem 2rem; margin-bottom: 2.5rem; transition: all 0.3s; cursor: pointer; position: relative;">
+                        <input type="file" name="jobAdImage" id="file-input" accept="image/*" required
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                        <div id="preview-container" style="display: none; margin-bottom: 1.5rem;">
+                            <img id="image-preview" src="#" alt="Preview"
+                                style="max-width: 100%; max-height: 300px; border-radius: 12px; box-shadow: var(--shadow-md);">
+                        </div>
+                        <div id="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"
+                                style="font-size: 3rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+                            <div style="font-weight: 600; color: #475569;">Click to upload job image</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="process-btn"
+                        style="width: 100%; padding: 1.25rem; border-radius: 16px; font-weight: 700; font-size: 1.1rem; justify-content: center; display: flex; align-items: center; gap: 0.75rem;">
+                        <span>Analyze Advertisement</span>
+                        <i class="fas fa-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Processing Overlay (Hidden by default) -->
+            <div id="processing-stage" style="display: none; padding: 4rem 0;">
+                <div class="loader-container" style="margin-bottom: 2rem;">
+                    <div class="ai-orb"></div>
+                </div>
+                <h2 style="font-size: 1.75rem; color: var(--primary); margin-bottom: 1rem;">AI is analyzing your ad...
+                </h2>
+                <p style="color: var(--text-muted);">Extracting title, company, salary, and requirements.</p>
+
+                <div style="margin-top: 3rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+                    <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                        <div id="progress-bar"
+                            style="width: 0%; height: 100%; background: var(--accent); transition: width 0.3s;"></div>
+                    </div>
+                    <div id="progress-text"
+                        style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">
+                        Initializing
+                        AI Engine...</div>
+                </div>
+            </div>
+            <% } %>
+</div>
+
+<style>
+    .ai-orb {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--accent), var(--primary));
+        border-radius: 50%;
+        margin: 0 auto;
+        filter: blur(10px);
+        animation: pulse-ai 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-ai {
+        0% {
+            transform: scale(1);
+            opacity: 0.6;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+            filter: blur(15px);
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 0.6;
+        }
+    }
+
+    #drop-zone:hover {
+        border-color: var(--accent);
+        background: #f0fdfa;
+    }
+</style>
+
+<script>
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const placeholder = document.getElementById('upload-placeholder');
+    const form = document.getElementById('ai-form');
+    const uploadStage = document.getElementById('upload-stage');
+    const processingStage = document.getElementById('processing-stage');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+
+    fileInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imagePreview.src = e.target.result;
+                previewContainer.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Show processing state
+        uploadStage.style.display = 'none';
+        processingStage.style.display = 'block';
+
+        const steps = [
+            { p: 20, t: 'Scanning image pixels...' },
+            { p: 45, t: 'Detecting text blocks (OCR)...' },
+            { p: 70, t: 'Identifying job fields with NLP...' },
+            { p: 90, t: 'Finalizing suggestions...' }
+        ];
+
+        let currentStep = 0;
+        const interval = setInterval(() => {
+            if (currentStep < steps.length) {
+                progressBar.style.width = steps[currentStep].p + '%';
+                progressText.innerText = steps[currentStep].t;
+                currentStep++;
+            } else {
+                clearInterval(interval);
+                // Actually submit the form now
+                form.submit();
+            }
+        }, 800);
+    });
+</script>

@@ -1,0 +1,51 @@
+<div class="sidebar">
+    <div class="logo-area">
+        <img src="/images/logo-header.png" alt="SB Associates">
+    </div>
+    <nav class="nav-items" id="sidebarNav">
+        <a href="/admin/dashboard" class="nav-item">
+            <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <a href="/admin/ai-post-job" class="nav-item"
+            style="background: #f0fdfa; color: #0f766e; border-left: 4px solid var(--accent); font-weight: 600;">
+            <i class="fas fa-magic"></i> AI Post Job
+        </a>
+        <a href="/admin/jobs" class="nav-item">
+            <i class="fas fa-briefcase"></i> My Jobs
+        </a>
+        <a href="/admin/candidates" class="nav-item">
+            <i class="fas fa-users"></i> Find Candidates
+        </a>
+        <a href="/admin/profile" class="nav-item">
+            <i class="fas fa-building"></i> Company Profile
+        </a>
+        <a href="/" class="nav-item" target="_blank"
+            style="margin-top: auto; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0;">
+            <i class="fas fa-external-link-alt"></i> Customer Home Page
+        </a>
+    </nav>
+
+    <!-- User Info loaded via HTMX -->
+    <div class="user-area" hx-get="/admin/components/user-info" hx-trigger="load" hx-swap="innerHTML">
+        <!-- Skeleton / Loading State -->
+        <div class="avatar" style="background: #cbd5e1;"></div>
+        <div style="flex: 1;">
+            <div style="height: 14px; width: 80px; background: #e2e8f0; border-radius: 4px; margin-bottom: 4px;"></div>
+            <div style="height: 12px; width: 60px; background: #f1f5f9; border-radius: 4px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Client-side Active Link Logic
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('#sidebarNav .nav-item');
+
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>

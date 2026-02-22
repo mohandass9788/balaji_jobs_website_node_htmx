@@ -1,0 +1,88 @@
+<h1 style="font-size: 1.5rem; margin-bottom: 2rem;">Total Applications</h1>
+
+<!-- Filter Form -->
+<form action="/admin/candidates" method="GET" class="admin-card"
+    style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+
+    <div style="flex: 1; min-width: 200px;">
+        <label class="form-label">Candidate Name</label>
+        <input type="text" name="name" value="<%= filters.name || '' %>" placeholder="Search by name..."
+            class="form-input">
+    </div>
+
+    <div style="flex: 1; min-width: 200px;">
+        <label class="form-label">Job Role</label>
+        <select name="job" class="form-input">
+            <option value="">All Jobs</option>
+            <% jobs.forEach(job=> { %>
+                <option value="<%= job._id %>" <%=filters.job===job._id.toString() ? 'selected' : '' %>><%= job.title %>
+                </option>
+                <% }) %>
+        </select>
+    </div>
+
+    <div style="width: 150px;">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-input">
+            <option value="">All Status</option>
+            <option value="Pending" <%=filters.status==='Pending' ? 'selected' : '' %>>Pending</option>
+            <option value="Reviewed" <%=filters.status==='Reviewed' ? 'selected' : '' %>>Reviewed</option>
+            <option value="Shortlisted" <%=filters.status==='Shortlisted' ? 'selected' : '' %>>Shortlisted
+            </option>
+            <option value="Rejected" <%=filters.status==='Rejected' ? 'selected' : '' %>>Rejected</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn-update">
+        Filter
+    </button>
+
+    <a href="/admin/candidates"
+        style="padding: 0.7rem 1rem; color: #64748b; text-decoration: none; font-weight: 500;">Clear</a>
+</form>
+
+<% if (applications.length===0) { %>
+    <div style="text-align: center; color: #64748b; margin-top: 3rem;">
+        <p>No applications received yet.</p>
+    </div>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Job Role</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% applications.forEach(app=> { %>
+                    <tr>
+                        <td style="font-weight: 600;">
+                            <%= app.candidateName %>
+                        </td>
+                        <td>
+                            <%= app.job ? app.job.title : 'Deleted Job' %>
+                        </td>
+                        <td>
+                            <%= app.email %>
+                        </td>
+                        <td><span class="status-pill status-<%= app.status.toLowerCase() %>">
+                                <%= app.status %>
+                            </span></td>
+                        <td style="color: #64748b; font-size: 0.9rem;">
+                            <%= app.appliedAt.toDateString() %>
+                        </td>
+                        <td>
+                            <a href="/admin/candidates/<%= app._id %>" class="btn-sm btn-blue"
+                                style="text-decoration: none;">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+        <% } %>

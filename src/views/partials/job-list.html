@@ -1,0 +1,43 @@
+<div class="job-list" id="job-grid">
+    <% if (jobs.length===0) { %>
+        <div class="no-results"
+            style="grid-column: 1/-1; text-align: center; padding: 3rem; background: #f8fafc; border-radius: 12px; color: var(--text-muted);">
+            <h3>No positions found matching your criteria.</h3>
+            <p>Try adjusting your search filters.</p>
+        </div>
+        <% } %>
+
+            <% jobs.forEach(job=> { %>
+                <div class="job-card animate-fade-in">
+                    <div class="job-top">
+                        <img src="<%= job.logo %>" alt="<%= job.company %>" class="job-logo">
+                        <span class="job-type-badge">
+                            <%= job.type %>
+                        </span>
+                    </div>
+
+                    <div class="job-info">
+                        <h3>
+                            <%= locale==='ta' && job.title_ta ? job.title_ta : job.title %>
+                        </h3>
+                        <div class="job-company-name">
+                            <%= locale==='ta' && job.company_ta ? job.company_ta : job.company %>
+                        </div>
+                    </div>
+
+                    <div class="job-meta">
+                        <span><i>💵</i>
+                            <%= job.salary %>
+                        </span>
+                        <span><i>🕒</i> Posted recently</span>
+                    </div>
+
+                    <% if (locals.appliedJobIds && appliedJobIds.includes(job._id.toString())) { %>
+                        <div class="btn-card" style="background: #f1f5f9; color: #64748b; cursor: default;">Already
+                            Applied</div>
+                        <% } else { %>
+                            <a href="/jobs/<%= job._id %>" class="btn-card">Apply Now</a>
+                            <% } %>
+                </div>
+                <% }) %>
+</div>

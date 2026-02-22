@@ -1,0 +1,145 @@
+<div class="admin-page-header"
+    style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 style="font-size: 2rem; color: var(--primary); font-weight: 800; margin-bottom: 0.5rem;">Company Profile
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Manage your global contact details and brand
+            information.</p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 350px; gap: 2.5rem; align-items: start;">
+    <!-- Global Settings Form -->
+    <div class="admin-card glass" style="padding: 2.5rem; border-radius: 24px; box-shadow: var(--shadow-md);">
+        <h3
+            style="font-size: 1.25rem; margin-bottom: 2rem; color: var(--primary); display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fas fa-globe" style="color: var(--accent);"></i> Global Website Settings
+        </h3>
+
+        <form action="/admin/settings/update" method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">Official Email</label>
+                    <input type="email" name="email" class="form-input" value="<%= settings.email %>" required
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="phone" class="form-input" value="<%= settings.phone %>" required
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">WhatsApp Business</label>
+                    <input type="text" name="whatsapp" class="form-input" value="<%= settings.whatsapp %>"
+                        placeholder="+919876543210"
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Instagram URL</label>
+                    <input type="text" name="instagram" class="form-input" value="<%= settings.instagram %>"
+                        placeholder="https://instagram.com/..."
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">Facebook URL</label>
+                    <input type="text" name="facebook" class="form-input" value="<%= settings.facebook %>"
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Twitter/X URL</label>
+                    <input type="text" name="twitter" class="form-input" value="<%= settings.twitter %>"
+                        style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label class="form-label">LinkedIn URL</label>
+                <input type="text" name="linkedin" class="form-input" value="<%= settings.linkedin %>"
+                    style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color);">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label class="form-label">HQ Address</label>
+                <textarea name="address" class="form-input" rows="3" required
+                    style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color); font-family: inherit;"><%= settings.address %></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label class="form-label">About Us Content (English)</label>
+                <textarea name="aboutContent" class="form-input" rows="5" required
+                    style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color); font-family: inherit;"><%= settings.aboutContent %></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2.5rem;">
+                <label class="form-label">About Us Content (Tamil)</label>
+                <textarea name="aboutContent_ta" class="form-input" rows="5" required
+                    style="width: 100%; padding: 0.875rem; border-radius: 12px; border: 1px solid var(--border-color); font-family: inherit;"><%= settings.aboutContent_ta %></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary"
+                style="width: 100%; padding: 1.25rem; border-radius: 16px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                <i class="fas fa-save"></i> Save Global Settings
+            </button>
+        </form>
+    </div>
+
+    <!-- Side Info: Admin Status -->
+    <div>
+        <div class="admin-card"
+            style="padding: 2rem; border-radius: 20px; background: #f8fafc; border: 1px solid var(--border-color); margin-bottom: 2rem;">
+            <h4 style="font-size: 1rem; margin-bottom: 1.5rem; color: var(--primary);">Admin Profile</h4>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div
+                    style="width: 56px; height: 56px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.25rem;">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <div>
+                    <div style="font-weight: 700; color: var(--primary);">
+                        <%= user.name %>
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">Administrator</div>
+                </div>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+                <i class="fas fa-envelope" style="width: 20px; color: var(--text-muted);"></i>
+                <%= user.email %>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-main);">
+                <i class="fas fa-shield-alt" style="width: 20px; color: var(--text-muted);"></i> Role: SuperAdmin
+            </div>
+        </div>
+
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 20px; padding: 1.5rem;">
+            <div
+                style="color: #1e40af; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-info-circle"></i> Quick Tip
+            </div>
+            <p style="font-size: 0.85rem; color: #1e3a8a; line-height: 1.5;">
+                These settings update your contact info in the header, footer, and contact page across the entire
+                website instantly.
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .form-input:focus {
+        border-color: var(--accent) !important;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.1);
+    }
+</style>

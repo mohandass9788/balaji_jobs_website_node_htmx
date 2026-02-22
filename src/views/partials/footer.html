@@ -1,0 +1,85 @@
+<footer>
+    <div class="container"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 4rem;">
+        <div>
+            <a href="/" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                <img src="/images/logo-footer.png" alt="SB Associates" style="height: 120px; width: auto;">
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+                <%= t('footer.description') %>
+            </p>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; color: var(--text-muted); font-size: 1.25rem;">
+                <a href="<%= settings.facebook %>" target="_blank" style="color: inherit;"><i
+                        class="fab fa-facebook"></i></a>
+                <a href="<%= settings.twitter %>" target="_blank" style="color: inherit;"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="<%= settings.linkedin %>" target="_blank" style="color: inherit;"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="<%= settings.instagram %>" target="_blank" style="color: inherit;"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/<%= settings.whatsapp.replace(/\D/g, '') %>" target="_blank"
+                    style="color: #16a34a;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4
+                style="font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-main); margin-bottom: 1.5rem;">
+                QUICK LINKS
+            </h4>
+            <ul
+                style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+                <li><a href="/">
+                        <%= t('nav.home') %>
+                    </a></li>
+                <li><a href="/about">
+                        <%= t('nav.about_us') %>
+                    </a></li>
+                <li><a href="/jobs">Browse Jobs</a></li>
+                <li><a href="/contact">
+                        <%= t('nav.contact_us') %>
+                    </a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4
+                style="font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-main); margin-bottom: 1.5rem;">
+                SERVICES
+            </h4>
+            <ul
+                style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+                <li><a href="#">
+                        <%= t('footer.candidates.international_jobs') %>
+                    </a></li>
+                <li><a href="#">
+                        <%= t('footer.candidates.visa_assistance') %>
+                    </a></li>
+                <li><a href="#">
+                        <%= t('footer.employers.talent_acquisition') %>
+                    </a></li>
+                <li><a href="#">
+                        <%= t('footer.employers.hr_solutions') %>
+                    </a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container"
+        style="border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: var(--text-muted); font-size: 0.75rem;">
+        <span>
+            <%= t('footer.rights') %>
+        </span>
+        <div style="display: flex; gap: 2rem;">
+            <a href="#">
+                <%= t('footer.links.privacy') %>
+            </a>
+            <a href="#">
+                <%= t('footer.links.terms') %>
+            </a>
+            <a href="#">
+                <%= t('footer.links.cookie') %>
+            </a>
+        </div>
+    </div>
+</footer>
